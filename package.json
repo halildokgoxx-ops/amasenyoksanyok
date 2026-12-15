@@ -1,0 +1,23 @@
+{
+  "name": "araz-store-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Araz Store - MongoDB destekli magaza sitesi ve yonetim paneli",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "set-password": "node scripts/set-password.js",
+    "db": "powershell -ExecutionPolicy Bypass -File scripts/start-db.ps1",
+    "db:stop": "powershell -ExecutionPolicy Bypass -File scripts/stop-db.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mongodb": "^6.22.0",
+    "playwright-core": "^1.66.0"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+*.zip
+.mongodb/
+.mongo-data/
+.tmp-tests/
+.shots/
+.DS_Store

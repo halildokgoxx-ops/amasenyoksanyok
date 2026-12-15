@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Araz Store — Dijital Ürün Mağazası</title>
+  <meta name="description" content="Araz Store: oyun hesapları, oyun içi para, cüzdan kodları ve yazılım lisansları. Hızlı teslimat, güvenli alışveriş, 7/24 Discord desteği.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/base.css?v=20261215">
+  <link rel="stylesheet" href="css/styles.css?v=20261215">
+</head>
+<body>
+  <div class="bg-layers" aria-hidden="true">
+    <div class="orb orb-red"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="grid-floor"></div>
+    <div class="noise"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Araz Store ana sayfa">
+        <span class="brand-logo"><img src="assets/araz-logo.jpg" alt="Araz Store logosu" width="40" height="40"></span>
+        <span class="brand-word">ARAZ<span>STORE</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
+        <a href="#magaza">Mağaza</a>
+        <a href="#neden">Neden Biz</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-discord discord-link" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.6A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.6C.6 9.5-.2 14.2.2 18.9a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.4-.8-10-3.5-14.3ZM8.1 15.7c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-1 2.4-2.1 2.4Zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z" fill="currentColor"/></svg>
+          Discord
+        </a>
+        <button class="nav-burger" id="navBurger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="pulse"></i> 7/24 OTOMATİK TESLİMAT</span>
+        <h1>
+          <span class="hero-brand">ARAZ STORE</span>
+          <span class="grad" id="heroTitle">Oyununu bir üst seviyeye taşı</span>
+        </h1>
+        <p class="hero-sub" id="heroSubtitle">Hesap, oyun içi para ve yazılım ürünlerinde hızlı teslimat. Tüm siparişler Discord üzerinden, canlı destekle yürütülür.</p>
+        <div class="hero-cta">
+          <a href="#magaza" class="btn btn-primary btn-lg">Mağazayı Gez
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="btn btn-outline btn-lg discord-link" target="_blank" rel="noopener">Discord'a Katıl</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-stack" aria-hidden="true"><span>A</span><span>Z</span><span>S</span></div>
+          <div class="trust-item"><strong>2.500+</strong><span>mutlu müşteri</span></div>
+          <div class="trust-line"></div>
+          <div class="trust-item stars"><strong>★ 4.9</strong><span>müşteri puanı</span></div>
+          <div class="trust-line"></div>
+          <div class="trust-item"><strong data-support-hours>7/24</strong><span>canlı destek</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="logo-halo">
+          <span class="halo-ring ring-a"></span>
+          <span class="halo-ring ring-b"></span>
+          <span class="halo-glow"></span>
+          <img src="assets/araz-logo.jpg" alt="Araz Store amblem" width="560" height="560" fetchpriority="high">
+        </div>
+        <div class="float-chip chip-a">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+          Anında teslimat
+        </div>
+        <div class="float-chip chip-b">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Zm-1.2 13.4L7 11.6l1.4-1.4 2.4 2.4 4.8-4.8L17 9.2l-6.2 6.2Z" fill="currentColor"/></svg>
+          Güvenli ödeme
+        </div>
+        <div class="float-chip chip-c">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
+          Canlı destek
+        </div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>ANINDA TESLİMAT</span><i>◆</i><span>GÜVENLİ ALIŞVERİŞ</span><i>◆</i><span>7/24 DESTEK</span><i>◆</i><span>ARAZ STORE</span><i>◆</i>
+        <span>ANINDA TESLİMAT</span><i>◆</i><span>GÜVENLİ ALIŞVERİŞ</span><i>◆</i><span>7/24 DESTEK</span><i>◆</i><span>ARAZ STORE</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="shop section" id="magaza">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">MAĞAZA</span>
+          <h2>Öne çıkan <span class="grad">ürünler</span></h2>
+        </div>
+        <div class="shop-tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="searchInput" placeholder="Ürün ara..." autocomplete="off" aria-label="Ürün ara">
+          </label>
+        </div>
+      </div>
+      <div class="chips" id="categoryChips" role="tablist" aria-label="Kategoriler"></div>
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <div class="empty hidden" id="emptyState">
+        <div class="empty-icon">∅</div>
+        <h3>Ürün bulunamadı</h3>
+        <p>Aramanı farklı bir kelimeyle ya da başka bir kategoriyle dene.</p>
+      </div>
+    </section>
+
+    <section class="features section" id="neden">
+      <div class="section-head center">
+        <span class="eyebrow">NEDEN ARAZ STORE</span>
+        <h2>Mağaza değil, <span class="grad">hız ve güven.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg></span>
+          <h3>Dakikalar içinde teslim</h3>
+          <p>Stoktaki ürünler, ödeme onaylandıktan sonra ortalama 10 dakika içinde teslim edilir.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Zm-1.2 13.4L7 11.6l1.4-1.4 2.4 2.4 4.8-4.8L17 9.2l-6.2 6.2Z" fill="currentColor"/></svg></span>
+          <h3>%100 güvenli alışveriş</h3>
+          <p>Her sipariş Discord üzerinden kayıt altına alınır; teslim edilene kadar takip edilir.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg></span>
+          <h3>Gerçek canlı destek</h3>
+          <p>Bot yanıtı değil; yetkili ekibimiz sorularını doğrudan Discord üzerinden yanıtlar.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm1.8-7.1-.9.9c-.7.7-1 1.2-1 2.2h-2c0-1.4.4-2.1 1.2-3l1.2-1.2a2 2 0 1 0-3.4-1.4H8a4 4 0 1 1 6.8 2.5Z" fill="currentColor"/></svg></span>
+          <h3>Şeffaf fiyat, sürpriz yok</h3>
+          <p>Gördüğün fiyat neyse ödediğin odur. Gizli komisyon ya da ek ücret alınmaz.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq section" id="sss">
+      <div class="faq-copy">
+        <span class="eyebrow">SSS</span>
+        <h2>Sık sorulan <span class="grad">sorular</span></h2>
+        <p>Başka bir sorun mu var? Discord sunucumuzda tek tıkla destek talebi açabilirsin.</p>
+        <a href="#" class="btn btn-outline discord-link" target="_blank" rel="noopener">Sunucuya katıl</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Satın alım nasıl gerçekleşiyor?</summary>
+          <p>Beğendiğin ürünün “Satın Al” butonuna bas, açılan pencereden Discord sunucumuza katıl ve destek kanalında talep oluştur. Yetkilimiz siparişini dakikalar içinde tamamlar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Teslimat ne kadar sürer?</summary>
+          <p>Stokta olan ürünler ortalama 10 dakika içinde teslim edilir. Yoğun saatlerde bu süre en fazla 1 saate çıkabilir; siparişin her aşamada takip edilir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary>
+          <p>Havale/EFT, Papara ve kripto ile ödeme kabul edilir. Güncel ödeme seçenekleri Discord sunucumuzdaki duyuru kanalında listelenir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ürünlerde garanti var mı?</summary>
+          <p>Her ürün için açıklamasında belirtilen garanti süresi geçerlidir. Sorun yaşarsan destek talebi açman yeterli; çözülemeyen durumlarda iade veya değişim yapılır.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Hesap bilgilerim güvende mi?</summary>
+          <p>Sipariş dışında hiçbir kişisel bilgi istenmez. Hesap bilgileri teslimat dışında kullanılmaz ve kayıt altına alınmaz.</p>
+        </details>
+      </div>
+    </section>
+    <section class="cta-band section">
+      <img src="assets/araz-logo.jpg" alt="" width="96" height="96" class="cta-logo" aria-hidden="true">
+      <div>
+        <h2>Siparişin Discord'da başlar</h2>
+        <p>Sunucumuza katıl, destek talebini aç; gerisini biz halledelim.</p>
+      </div>
+      <a href="#" class="btn btn-primary btn-lg discord-link" target="_blank" rel="noopener">Discord'a Katıl</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-logo"><img src="assets/araz-logo.jpg" alt="" width="36" height="36"></span>
+          <span class="brand-word">ARAZ<span>STORE</span></span>
+        </a>
+        <p>Dijital ürünlerde hızlı teslimat ve güvenli alışveriş. Oyununu bir üst seviyeye taşı.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Mağaza</h4>
+        <a href="#magaza">Tüm Ürünler</a>
+        <a href="#neden">Neden Biz</a>
+        <a href="#sss">SSS</a>
+      </div>
+      <div class="footer-col">
+        <h4>Destek</h4>
+        <a href="#" class="discord-link" target="_blank" rel="noopener">Discord Sunucusu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> <span data-store-name>Araz Store</span>. Tüm hakları saklıdır.</span>
+      <span>Sevgiyle tasarlandı <i class="dot">•</i> <span data-support-hours>7/24</span> destek</span>
+    </div>
+  </footer>
+
+  <div class="product-screen" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyTitle" hidden>
+    <header class="product-screen-bar">
+      <button type="button" class="product-screen-back" data-close-modal>← Mağaza</button>
+      <span class="product-screen-brand">ARAZ STORE • ÜRÜN DETAY</span>
+      <button type="button" class="product-screen-close" data-close-modal aria-label="Kapat">×</button>
+    </header>
+
+    <div class="product-screen-inner">
+      <section class="product-screen-hero">
+        <div class="product-screen-media" id="buyThumb"></div>
+        <div class="product-screen-copy">
+          <span class="product-cat" id="buyCategory">KATEGORİ</span>
+          <h1 class="product-screen-title" id="buyTitle">Ürün</h1>
+          <div class="product-screen-badges" id="buyBadges"></div>
+          <div class="product-screen-rating" id="buyRating"></div>
+          <p class="product-screen-desc" id="buyDescription"></p>
+          <div class="trust-chips">
+            <span>✓ Ban riski yok</span>
+            <span>⚡ Anında teslim</span>
+            <span>🔑 Key ile teslim</span>
+            <span>🛡 7/24 destek</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="product-screen-grid">
+        <section class="product-panel">
+          <div class="product-panel-head">
+            <h2>Paket seç</h2>
+            <p class="buy-price" id="buyPrice"></p>
+          </div>
+          <div class="buy-packages" id="buyPackages" hidden></div>
+          <p class="buy-note" id="buyNote" hidden>Discord davet linki henüz ayarlanmadı. Yönetim panelinden ekleyebilirsin.</p>
+          <a href="#" class="btn btn-primary btn-lg btn-block discord-link" id="buyDiscord" target="_blank" rel="noopener">Discord'a Git</a>
+          <p class="product-panel-hint">Sipariş Discord üzerinden açılır; destek kanalında seçtiğin paketi yaz.</p>
+        </section>
+
+        <section class="product-panel">
+          <div class="product-panel-head">
+            <h2>Müşteri yorumları</h2>
+            <span class="muted small" id="buyReviewSummary"></span>
+          </div>
+          <div class="review-list" id="buyReviews"></div>
+        </section>
+      </div>
+
+      <section class="product-panel product-panel-steps">
+        <div class="product-panel-head"><h2>Nasıl çalışır?</h2></div>
+        <ol class="buy-steps">
+          <li><b>1</b><div><strong>Discord sunucumuza katıl</strong><span>Yukarıdaki buton ile sunucuya bağlan.</span></div></li>
+          <li><b>2</b><div><strong>Destek talebi aç</strong><span>Ürün adını ve seçtiğin paketi yaz.</span></div></li>
+          <li><b>3</b><div><strong>Teslimatı al</strong><span>Ödeme onaylanınca key anında teslim edilir.</span></div></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js?v=20261215b"></script>
+</body>
+</html>
+

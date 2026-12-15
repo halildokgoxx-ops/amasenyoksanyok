@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Araz Store — Yönetim Paneli</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/css/base.css?v=20261215">
+  <link rel="stylesheet" href="/css/admin.css?v=20261215">
+</head>
+<body class="admin-body">
+  <div class="bg-layers" aria-hidden="true">
+    <div class="orb orb-red"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="grid-floor"></div>
+    <div class="noise"></div>
+  </div>
+
+  <main class="login-screen" id="loginScreen">
+    <form class="login-card card" id="loginForm" novalidate>
+      <div class="login-glow" aria-hidden="true"></div>
+      <img src="/assets/araz-logo.jpg" alt="Araz Store" class="login-logo" width="96" height="96">
+      <span class="eyebrow">YÖNETİM PANELİ</span>
+      <h1>Tekrar hoş geldin</h1>
+      <p class="login-sub">Mağazayı yönetmek için yönetici şifreni gir.</p>
+      <div class="field">
+        <label for="loginPassword">Yönetici şifresi</label>
+        <div class="password-wrap">
+          <input class="input" type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="••••••••••" required>
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 8.7 4.2 9.8 6.2a1.7 1.7 0 0 1 0 1.6C20.7 14.8 17 19 12 19s-8.7-4.2-9.8-6.2a1.7 1.7 0 0 1 0-1.6C3.3 9.2 7 5 12 5Zm0 2C8.4 7 5.5 10 4.2 12c1.3 2 4.2 5 7.8 5s6.5-3 7.8-5C18.5 10 15.6 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="login-error hidden" id="loginError" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">Giriş Yap</button>
+      <a href="/" class="login-back">← Mağazaya dön</a>
+    </form>
+  </main>
+
+  <div class="admin-shell hidden" id="adminApp">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-logo"><img src="/assets/araz-logo.jpg" alt="" width="40" height="40"></span>
+        <div class="brand-word">ARAZ<span>STORE • ADMIN</span></div>
+      </div>
+      <nav class="side-nav" aria-label="Panel menüsü">
+        <button type="button" class="side-link active" data-panel="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm10 0h8v5h-8V3ZM3 13h8v8H3v-8Zm10-3h8v11h-8V10Z" fill="currentColor"/></svg>
+          Genel Bakış
+        </button>
+        <button type="button" class="side-link" data-panel="products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 2.3L5.6 7.8 12 11.3l6.4-3.5L12 4.3ZM5 9.6v6.6l6 3.3v-6.6L5 9.6Zm8 9.9 6-3.3V9.6l-6 3.3v6.6Z" fill="currentColor"/></svg>
+          Ürünler
+        </button>
+        <button type="button" class="side-link" data-panel="keys">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3a6.5 6.5 0 0 0-6.2 8.5L3 16.8V21h4.2l5.3-5.3A6.5 6.5 0 1 0 14.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z" fill="currentColor"/></svg>
+          Keyler
+        </button>
+        <button type="button" class="side-link" data-panel="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6c.5.2 1 .4 1.4.8l2.5-.9 1.7 3-2 1.8a7.5 7.5 0 0 1 0 1.6l2 1.8-1.7 3-2.5-.9c-.4.3-.9.6-1.4.8l-.5 2.6h-3.4l-.5-2.6c-.5-.2-1-.4-1.4-.8l-2.5.9-1.7-3 2-1.8a7.5 7.5 0 0 1 0-1.6l-2-1.8 1.7-3 2.5.9c.4-.3.9-.6 1.4-.8l.5-2.6ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="currentColor"/></svg>
+          Site Ayarları
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="/" target="_blank" rel="noopener" class="side-ghost">Mağazayı aç ↗</a>
+        <button type="button" class="side-ghost" id="logoutBtn">Çıkış yap</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="topbar-kicker">ARAZ STORE YÖNETİM</span>
+          <h1 id="panelTitle">Genel Bakış</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill"><i></i> Bağlı</span>
+          <button type="button" class="btn btn-primary" id="topAddProduct">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" fill="currentColor"/></svg>
+            Yeni Ürün
+          </button>
+        </div>
+      </header>
+      <section class="panel active" id="panel-overview">
+        <div class="stat-grid">
+          <article class="stat-card card">
+            <span class="stat-label">Toplam ürün</span>
+            <strong class="stat-value" id="statTotal">—</strong>
+            <span class="stat-note">Mağazadaki tüm kayıtlar</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Yayında</span>
+            <strong class="stat-value" id="statVisible">—</strong>
+            <span class="stat-note">Müşterilerin gördüğü ürünler</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Gizli</span>
+            <strong class="stat-value" id="statHidden">—</strong>
+            <span class="stat-note">Yalnızca panelde görünenler</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Öne çıkan</span>
+            <strong class="stat-value" id="statFeatured">—</strong>
+            <span class="stat-note">Vitrinde üstte listelenenler</span>
+          </article>
+        </div>
+        <div class="overview-row">
+          <article class="card overview-card">
+            <h2>Mağaza durumu</h2>
+            <dl class="status-list">
+              <div><dt>Veritabanı</dt><dd><span class="ok-dot"></span> MongoDB bağlı</dd></div>
+              <div><dt>Kategori sayısı</dt><dd id="statCategories">—</dd></div>
+              <div><dt>Son güncelleme</dt><dd id="statUpdated">—</dd></div>
+            </dl>
+          </article>
+          <article class="card overview-card">
+            <h2>Hızlı işlemler</h2>
+            <p class="muted">Sık kullanılan işlemlere buradan ulaş.</p>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-outline" data-goto="products">Ürünleri yönet</button>
+              <button type="button" class="btn btn-outline" id="quickAddProduct">Ürün ekle</button>
+              <button type="button" class="btn btn-outline" data-goto="settings">Discord linkini güncelle</button>
+            </div>
+          </article>
+        </div>
+        <div class="stat-grid key-stat-grid">
+          <article class="stat-card card">
+            <span class="stat-label">Toplam key</span>
+            <strong class="stat-value" id="statKeysTotal">—</strong>
+            <span class="stat-note">Tüm ürünlerin anahtarları</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Aktif key</span>
+            <strong class="stat-value" id="statKeysActive">—</strong>
+            <span class="stat-note">Şu anda çalışanlar</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Kullanılmamış</span>
+            <strong class="stat-value" id="statKeysUnused">—</strong>
+            <span class="stat-note">Henüz aktive edilmeyenler</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">İptal</span>
+            <strong class="stat-value" id="statKeysCancelled">—</strong>
+            <span class="stat-note">Elle kapatılan anahtarlar</span>
+          </article>
+        </div>
+        <div class="overview-row">
+          <article class="card overview-card">
+            <h2>Yakında bitecek keyler</h2>
+            <ul class="expiry-list" id="expiringList">
+              <li class="muted small">Yükleniyor…</li>
+            </ul>
+          </article>
+          <article class="card overview-card">
+            <h2>Ürün başına key</h2>
+            <ul class="perproduct-list" id="perProductList">
+              <li class="muted small">Yükleniyor…</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-products">
+        <div class="panel-toolbar">
+          <label class="search admin-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="productSearch" placeholder="Ürün adı veya kategori ara..." aria-label="Ürün ara">
+          </label>
+          <div class="muted small" id="productCount"></div>
+        </div>
+        <div class="table-wrap card">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>Kategori</th>
+                <th>Fiyat</th>
+                <th>Durum</th>
+                <th>Key</th>
+                <th class="center">Öne çıkan</th>
+                <th class="right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="productsEmpty">
+            Henüz ürün yok. “Yeni Ürün” ile ilk ürününü ekle.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-keys">
+        <div class="panel-toolbar">
+          <div class="toolbar-group">
+            <label class="search admin-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="search" id="keySearch" placeholder="Key, alias, not veya HWID ara..." aria-label="Key ara">
+            </label>
+            <select class="input select admin-select" id="keyProductFilter" aria-label="Ürün filtresi">
+              <option value="">Tüm ürünler</option>
+            </select>
+            <select class="input select admin-select" id="keyStatusFilter" aria-label="Durum filtresi">
+              <option value="">Tüm durumlar</option>
+              <option value="unused">Kullanılmamış</option>
+              <option value="active">Aktif</option>
+              <option value="expired">Süresi doldu</option>
+              <option value="cancelled">İptal</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <span class="muted small" id="keyCount"></span>
+            <a class="btn btn-outline" id="keysExport" href="/api/admin/keys/export">CSV indir</a>
+            <button type="button" class="btn btn-primary" id="topAddKey">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" fill="currentColor"/></svg>
+              Key Üret
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table class="product-table key-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Ürün</th>
+                <th>Süre</th>
+                <th>Kalan</th>
+                <th>Durum</th>
+                <th>HWID</th>
+                <th>Son kontrol</th>
+                <th class="right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="keysBody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="keysEmpty">Henüz key yok. “Key Üret” ile ilk anahtarı oluştur.</div>
+        </div>
+        <article class="card key-log-card">
+          <div class="key-log-head">
+            <h2>Key hareketleri</h2>
+            <span class="muted small">Son 20 işlem</span>
+          </div>
+          <ul class="key-log-list" id="keyLogList">
+            <li class="muted small">Yükleniyor…</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-settings">
+        <form class="settings-grid" id="settingsForm" novalidate>
+          <article class="card settings-card">
+            <h2>Mağaza kimliği</h2>
+            <div class="field">
+              <label for="setStoreName">Mağaza adı</label>
+              <input class="input" id="setStoreName" name="storeName" maxlength="40" required>
+            </div>
+            <div class="field">
+              <label for="setHeroTitle">Ana başlık</label>
+              <input class="input" id="setHeroTitle" name="heroTitle" maxlength="90" required>
+            </div>
+            <div class="field">
+              <label for="setHeroSubtitle">Alt başlık</label>
+              <textarea class="textarea" id="setHeroSubtitle" name="heroSubtitle" rows="3" maxlength="300" required></textarea>
+            </div>
+            <div class="field">
+              <label for="setAnnouncement">Duyuru şeridi</label>
+              <input class="input" id="setAnnouncement" name="announcement" maxlength="140" placeholder="Örn. Hafta sonu indirimi başladı">
+            </div>
+          </article>
+          <article class="card settings-card">
+            <h2>İletişim ve destek</h2>
+            <div class="field">
+              <label for="setDiscord">Discord davet linki</label>
+              <input class="input" id="setDiscord" name="discordInvite" placeholder="https://discord.gg/arazstore" inputmode="url">
+              <span class="field-hint">Satın alım butonları bu adrese yönlendirir. Boş bırakılırsa butonlar uyarı gösterir.</span>
+            </div>
+            <div class="field">
+              <label for="setSupport">Destek saatleri</label>
+              <input class="input" id="setSupport" name="supportHours" maxlength="20" placeholder="7/24" required>
+            </div>
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-primary" id="settingsSubmit">Ayarları Kaydet</button>
+              <span class="muted small" id="settingsSaved"></span>
+            </div>
+            <div class="form-errors hidden" id="settingsErrors"></div>
+          </article>
+        </form>
+      </section>
+
+      <div class="modal-backdrop" id="productModal" hidden>
+        <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+          <button class="modal-close" type="button" data-close-product aria-label="Kapat">×</button>
+          <h2 id="productModalTitle">Yeni Ürün</h2>
+          <p class="muted small modal-sub">Ürün bilgilerini doldur; kaydettiğinde mağazada anında görünür.</p>
+          <form id="productForm" novalidate>
+            <input type="hidden" id="productId" value="">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="pName">Ürün adı</label>
+                <input class="input" id="pName" maxlength="80" required placeholder="Örn. Roblox 1000 Robux">
+              </div>
+              <div class="field">
+                <label for="pCategory">Kategori</label>
+                <input class="input" id="pCategory" list="categoryOptions" maxlength="40" required placeholder="Roblox">
+                <datalist id="categoryOptions"></datalist>
+              </div>
+              <div class="field">
+                <label for="pBadge">Etiket <span class="optional">(opsiyonel)</span></label>
+                <input class="input" id="pBadge" maxlength="16" placeholder="ÇOK SATAN">
+              </div>
+              <div class="field">
+                <label for="pPrice">Vitrin fiyatı (₺) <span class="optional">(paket varsa en ucuz paket geçerli)</span></label>
+                <input class="input" id="pPrice" type="number" min="0" step="0.01" placeholder="149">
+              </div>
+              <div class="field">
+                <label for="pOldPrice">Eski fiyat <span class="optional">(opsiyonel)</span></label>
+                <input class="input" id="pOldPrice" type="number" min="0" step="0.01" placeholder="199">
+              </div>
+              <div class="field span-2 packages-block">
+                <span class="label">Paketler <span class="optional">(boş fiyat = satışta yok)</span></span>
+                <div class="package-rows" id="packageRows">
+                  <div class="package-row" data-package="daily">
+                    <span class="package-name">Günlük <small>1 gün</small></span>
+                    <input class="input" type="number" min="0" step="0.01" data-price placeholder="Fiyat ₺">
+                    <input class="input" type="number" min="0" step="0.01" data-old-price placeholder="Eski fiyat">
+                  </div>
+                  <div class="package-row" data-package="weekly">
+                    <span class="package-name">Haftalık <small>7 gün</small></span>
+                    <input class="input" type="number" min="0" step="0.01" data-price placeholder="Fiyat ₺">
+                    <input class="input" type="number" min="0" step="0.01" data-old-price placeholder="Eski fiyat">
+                  </div>
+                  <div class="package-row" data-package="monthly">
+                    <span class="package-name">Aylık <small>30 gün</small></span>
+                    <input class="input" type="number" min="0" step="0.01" data-price placeholder="Fiyat ₺">
+                    <input class="input" type="number" min="0" step="0.01" data-old-price placeholder="Eski fiyat">
+                  </div>
+                  <div class="package-row" data-package="lifetime">
+                    <span class="package-name">Sınırsız <small>ömür boyu</small></span>
+                    <input class="input" type="number" min="0" step="0.01" data-price placeholder="Fiyat ₺">
+                    <input class="input" type="number" min="0" step="0.01" data-old-price placeholder="Eski fiyat">
+                  </div>
+                </div>
+                <span class="field-hint">Paket fiyatı girildiğinde mağazada “X ₺’den başlayan” olarak görünür; boş bırakılan paket satışta yer almaz.</span>
+              </div>
+              <div class="field span-2">
+                <label for="pDescription">Açıklama</label>
+                <textarea class="textarea" id="pDescription" rows="4" maxlength="2000" required placeholder="Ürünün içeriği, teslimat süresi ve garanti bilgisi..."></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="pImage">Görsel adresi <span class="optional">(opsiyonel)</span></label>
+                <input class="input" id="pImage" maxlength="500" placeholder="https://... veya yükleme yap">
+              </div>
+              <div class="upload-row span-2">
+                <label class="btn btn-outline upload-btn" for="pImageFile">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5L7 9M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Görsel yükle
+                </label>
+                <input type="file" id="pImageFile" accept="image/png,image/jpeg,image/webp" hidden>
+                <div class="upload-preview" id="uploadPreview" hidden>
+                  <img id="uploadPreviewImg" alt="Görsel önizleme">
+                  <button type="button" class="upload-remove" id="uploadRemove" aria-label="Görseli kaldır">×</button>
+                </div>
+                <span class="muted small">PNG, JPG veya WEBP — en fazla 4 MB</span>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <label class="switch"><input type="checkbox" id="pInStock" checked><span></span>Stokta</label>
+              <label class="switch"><input type="checkbox" id="pFeatured"><span></span>Öne çıkar</label>
+              <label class="switch"><input type="checkbox" id="pHidden"><span></span>Gizle</label>
+            </div>
+            <div class="form-errors hidden" id="productErrors"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline" data-close-product>Vazgeç</button>
+              <button type="submit" class="btn btn-primary" id="productSubmit">Kaydet</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="keyModal" hidden>
+        <div class="modal key-modal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+          <button class="modal-close" type="button" data-close-key aria-label="Kapat">×</button>
+          <h2 id="keyModalTitle">Key Üret</h2>
+          <p class="muted small modal-sub" id="keyModalSub">Ürün ve süreyi seç; key otomatik oluşturulur.</p>
+          <form id="keyForm" novalidate>
+            <input type="hidden" id="keyId" value="">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="kProduct">Ürün</label>
+                <select class="input select" id="kProduct" required></select>
+              </div>
+              <div class="field">
+                <label for="kDuration">Süre</label>
+                <select class="input select" id="kDuration">
+                  <option value="1">1 gün</option>
+                  <option value="7">7 gün</option>
+                  <option value="30" selected>30 gün</option>
+                  <option value="90">90 gün</option>
+                  <option value="365">365 gün</option>
+                  <option value="0">Ömür boyu</option>
+                  <option value="custom">Özel…</option>
+                </select>
+              </div>
+              <div class="field hidden" id="kCustomDaysWrap">
+                <label for="kCustomDays">Özel gün sayısı</label>
+                <input class="input" id="kCustomDays" type="number" min="1" max="3650" placeholder="14">
+              </div>
+              <div class="field" id="kCountWrap">
+                <label for="kCount">Adet</label>
+                <input class="input" id="kCount" type="number" min="1" max="100" value="1">
+              </div>
+              <div class="field">
+                <label for="kAlias">Müşteri / alias <span class="optional">(opsiyonel)</span></label>
+                <input class="input" id="kAlias" maxlength="40" placeholder="Örn. Ahmet">
+              </div>
+              <div class="field span-2">
+                <label for="kNote">Not <span class="optional">(opsiyonel)</span></label>
+                <input class="input" id="kNote" maxlength="120" placeholder="Örn. Discord üzerinden teslim">
+              </div>
+            </div>
+            <div class="toggle-row">
+              <label class="switch"><input type="checkbox" id="kHwidLocked" checked><span></span>HWID kilidi</label>
+              <span class="muted small toggle-hint">Kapalıysa key her cihazda çalışır; açıksa ilk girişte HWID’ye kilitlenir.</span>
+            </div>
+            <div class="extend-row hidden" id="kExtendRow">
+              <span class="muted small">Mevcut süreye ekle:</span>
+              <button type="button" class="btn btn-outline btn-xs" data-extend="7">+7 gün</button>
+              <button type="button" class="btn btn-outline btn-xs" data-extend="30">+30 gün</button>
+              <button type="button" class="btn btn-outline btn-xs" data-extend="90">+90 gün</button>
+            </div>
+            <div class="form-errors hidden" id="keyErrors"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline" data-close-key>Vazgeç</button>
+              <button type="submit" class="btn btn-primary" id="keySubmit">Oluştur</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="confirmModal" hidden>
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+          <h2 id="confirmTitle">Ürünü sil</h2>
+          <p class="muted" id="confirmText">Bu ürün kalıcı olarak silinecek. Emin misin?</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close-confirm>Vazgeç</button>
+            <button type="button" class="btn btn-danger" id="confirmDelete">Evet, sil</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js?v=20261215"></script>
+</body>
+</html>
+
+    </div>
+  </div>
+</body>
+</html>
