@@ -205,6 +205,70 @@
         daysAgo: 19,
         text: 'Windows 11’de sorunsuz; siparişten 10 dakika sonra key elimdeydi.'
       }
+    ],
+    'steam-pubg-hile': [
+      {
+        name: 'Oğuz',
+        rating: 5,
+        daysAgo: 2,
+        text: 'Haftalık aldım, altı gündür sorunsuz. ESP ve recoil kontrolü stabil, güncelleme sonrası hemen çalıştı.'
+      },
+      {
+        name: 'Batuhan',
+        rating: 5,
+        daysAgo: 5,
+        text: 'Günlük paketle denedim, ertesi gün aylığa geçtim. Key 3 dakikada geldi.'
+      },
+      {
+        name: 'Tuna',
+        rating: 4,
+        daysAgo: 8,
+        text: 'İlk kurulumda ayar istedi, destek yardımcı oldu. Aylık paketle devam ediyorum.'
+      },
+      {
+        name: 'Furkan',
+        rating: 5,
+        daysAgo: 12,
+        text: 'Sınırsız paket aldım, iki haftadır ban yok. HWID kilidi düzgün çalışıyor.'
+      },
+      {
+        name: 'Serhat',
+        rating: 5,
+        daysAgo: 17,
+        text: 'Sipariş 5 dakikada açıldı; haftalık paket sorunsuz bitti, tekrar alacağım.'
+      }
+    ],
+    'pubg-mobile-hile': [
+      {
+        name: 'Ege',
+        rating: 5,
+        daysAgo: 2,
+        text: 'Mobilde aimbot ve ESP akıcı, iki haftadır sorun yok. Key hızlı geldi.'
+      },
+      {
+        name: 'Alp',
+        rating: 5,
+        daysAgo: 5,
+        text: 'Günlük paketle denedim, ertesi gün aylığa geçtim. Emülatörde de sorunsuz.'
+      },
+      {
+        name: 'Merve',
+        rating: 4,
+        daysAgo: 8,
+        text: 'İlk gün ayar uğraştırdı, destek çözdü. Haftalık paketle devam ediyorum.'
+      },
+      {
+        name: 'Kaan',
+        rating: 5,
+        daysAgo: 12,
+        text: 'Aylık aldım, üç haftadır ban yok. Fiyat/performans iyi.'
+      },
+      {
+        name: 'Sinan',
+        rating: 5,
+        daysAgo: 17,
+        text: 'Sınırsız pakete geçtim, en rahatı buymuş. Teslimat hızlı.'
+      }
     ]
   };
 

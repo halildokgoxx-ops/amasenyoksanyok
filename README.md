@@ -58,7 +58,7 @@ Atlas panelinde erişim listesine sunucunun IP'si eklenmeli (sunucu barındırı
 
 Koleksiyonlar ilk açılışta otomatik oluşturulur. Varsayılan `SEED_DEMO=false`:
 mağaza tamamen gerçek veriyle çalışır, örnek ürün/key üretilmez.
-`SEED_DEMO=true` yaparsan yalnızca boş veritabanına 6 başlangıç ürünü eklenir; key hiçbir zaman otomatik üretilmez.
+`SEED_DEMO=true` yaparsan yalnızca boş veritabanına 8 başlangıç ürünü eklenir; key hiçbir zaman otomatik üretilmez.
 
 ## Discord Linki
 

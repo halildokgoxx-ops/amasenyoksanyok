@@ -44,6 +44,18 @@ const PACKAGE_DEFAULTS = {
     { key: 'weekly', price: 169, oldPrice: 199 },
     { key: 'monthly', price: 279, oldPrice: 329 },
     { key: 'lifetime', price: 699, oldPrice: 849 }
+  ],
+  'steam-pubg-hile': [
+    { key: 'daily', price: 149, oldPrice: 189 },
+    { key: 'weekly', price: 299, oldPrice: 369 },
+    { key: 'monthly', price: 549, oldPrice: 699 },
+    { key: 'lifetime', price: 1299, oldPrice: 1599 }
+  ],
+  'pubg-mobile-hile': [
+    { key: 'daily', price: 99, oldPrice: 129 },
+    { key: 'weekly', price: 199, oldPrice: 249 },
+    { key: 'monthly', price: 349, oldPrice: 429 },
+    { key: 'lifetime', price: 899, oldPrice: 1099 }
   ]
 };
 
@@ -112,6 +124,28 @@ const DEMO_PRODUCTS = [
     description:
       'Rob Run için donanım kimliğini temizler; ban sonrası yeni HWID ile devam edersin. Günlük, haftalık, aylık ve sınırsız paketler, tek tık kurulum. Ban riski yok.',
     badge: 'YENİ',
+    featured: false
+  },
+  {
+    name: 'Steam PUBG Hile',
+    category: 'Hile',
+    price: 149,
+    oldPrice: 189,
+    packages: PACKAGE_DEFAULTS['steam-pubg-hile'],
+    description:
+      'Steam PUBG için aimbot, ESP ve recoil kontrolü tek pakette. Günlük, haftalık, aylık ve sınırsız seçenekleriyle key anında teslim edilir; ilk girişte HWID’ne kilitlenir, süre o anda başlar. Ban riski yok.',
+    badge: 'YENİ',
+    featured: false
+  },
+  {
+    name: 'PUBG Mobile Hile',
+    category: 'Hile',
+    price: 99,
+    oldPrice: 129,
+    packages: PACKAGE_DEFAULTS['pubg-mobile-hile'],
+    description:
+      'PUBG Mobile için aimbot, ESP ve hız modülleri. Günlük, haftalık, aylık ve sınırsız paketler; key ile teslim, mobil ve emülatör uyumlu. Ban riski yok.',
+    badge: 'MOBİL',
     featured: false
   }
 ];
