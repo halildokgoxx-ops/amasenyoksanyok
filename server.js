@@ -46,6 +46,14 @@ async function main() {
   if (config.trustProxy) app.set('trust proxy', 1);
   app.use(securityHeaders);
   app.use(express.json({ limit: '6mb' }));
+  // Araz Store FiveM auth API (isolated under /authapi; secrets come from service env)
+  try {
+    const { createApp: createArazAuthApp } = require('./araz-auth/api');
+    app.use('/authapi', createArazAuthApp());
+    console.log('[araz-auth] mounted at /authapi');
+  } catch (err) {
+    console.error('[araz-auth] mount failed:', err.message);
+  }
 
   // API yanıtları key/oturum verisi taşır; hiçbir katmanda önbelleklenmemeli.
   app.use('/api', (req, res, next) => {
