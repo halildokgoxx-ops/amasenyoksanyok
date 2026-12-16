@@ -41,6 +41,7 @@ const {
   csrfGuard,
   COOKIE_NAME
 } = require('./auth');
+const { createLicenseApi } = require('./license');
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const IMAGE_SIGNATURES = [
@@ -99,6 +100,13 @@ function buildRouter(db) {
   const settings = () => db.collection(SETTINGS);
   const keys = () => db.collection(KEYS);
   const keyLogs = () => db.collection(KEY_LOGS);
+  const licenseApi = createLicenseApi(db);
+
+  // Hile istemcisi lisans uclari: only /api/auth, /api/verify, /api/health.
+  // Admin ucu yoktur; anahtar yonetimi paneldedir (/yoksunuz).
+  router.post('/auth', asyncHandler(licenseApi.auth));
+  router.post('/verify', asyncHandler(licenseApi.verify));
+  router.get('/health', licenseApi.health);
 
   async function writeKeyLog(entry) {
     try {
