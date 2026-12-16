@@ -28,6 +28,10 @@ const config = {
   cookieSecure: process.env.COOKIE_SECURE === 'true',
   trustProxy: process.env.TRUST_PROXY === 'true',
   seedDemo: process.env.SEED_DEMO === 'true',
+  // Hile lisans token'i icin RSA anahtarlari (Render env). Yoksa magaza
+  // calismaya devam eder; /api/auth ve /api/verify 503 NOT_CONFIGURED doner.
+  rsaPrivateB64: (process.env.RSA_PRIVATE_KEY_PKCS8_B64 || '').trim(),
+  rsaPublicB64: (process.env.RSA_PUBLIC_KEY_SPKI_B64 || '').trim(),
   adminPath: '/yoksunuz',
   publicDir: path.join(__dirname, '..', 'public'),
   viewsDir: path.join(__dirname, '..', 'views'),
