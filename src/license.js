@@ -12,7 +12,6 @@
 
 const crypto = require('node:crypto');
 const config = require('./config');
-const { normalizeKey } = require('./keys');
 
 const KEYS = 'store_keys';
 const KEY_LOGS = 'store_key_logs';
@@ -22,6 +21,18 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const HWID_RE = /^[0-9a-f]{64}$/;
 // Hile istemcisinin gonderdigi urun kimligi -> magaza urun slug'i.
 const PRODUCT_SLUGS = { robrun: 'rob-run-hile' };
+
+// Magaza paneli anahtarlari 2-9/A-Z (0,1,I,L,O yok) uretir; eski CLI anahtarlari
+// 0 ve L icerebilir. Ikisini de kabul eden siki bir normalizasyon: yalnizca
+// ARAZ oneki + 20 alfanumerik karakter; DB'de yazildigi gibi aranir.
+function normalizeLicenseKey(input) {
+  if (typeof input !== 'string') return null;
+  const s = input.trim().toUpperCase().replace(/\s+/g, '');
+  if (!s.startsWith('ARAZ')) return null;
+  const body = s.slice(4).replace(/-/g, '');
+  if (!/^[A-Z0-9]{20}$/.test(body)) return null;
+  return `ARAZ-${body.slice(0, 5)}-${body.slice(5, 10)}-${body.slice(10, 15)}-${body.slice(15, 20)}`;
+}
 
 const nowSec = () => Math.floor(Date.now() / 1000);
 
@@ -212,7 +223,7 @@ function createLicenseApi(db) {
     const k = configured(res);
     if (!k) return;
     try {
-      const key = normalizeKey(req.body?.key);
+      const key = normalizeLicenseKey(req.body?.key);
       const hwid = String(req.body?.hwid || '').toLowerCase();
       const product = String(req.body?.product || 'robrun');
       const slug = PRODUCT_SLUGS[product];
