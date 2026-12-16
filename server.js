@@ -48,7 +48,11 @@ async function main() {
   app.use(express.json({ limit: '6mb' }));
   // Araz Store FiveM auth API (isolated under /authapi; secrets come from service env)
   try {
-    const arazDb = require('./araz-auth/db');\n    arazDb.connect().then(() => console.log('[araz-auth] db connected')).catch((e) => console.error('[araz-auth] db error:', e.message));\n    const { createApp: createArazAuthApp } = require('./araz-auth/api');
+    const arazDb = require('./araz-auth/db');
+    arazDb.connect()
+      .then(() => console.log('[araz-auth] db connected'))
+      .catch((err) => console.error('[araz-auth] db error:', err.message));
+    const { createApp: createArazAuthApp } = require('./araz-auth/api');
     app.use('/authapi', createArazAuthApp());
     console.log('[araz-auth] mounted at /authapi');
   } catch (err) {
