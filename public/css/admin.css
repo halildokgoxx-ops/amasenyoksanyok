@@ -334,6 +334,11 @@
 .pill.live { color: #7df3c0; background: rgba(53, 224, 161, 0.1); border: 1px solid rgba(53, 224, 161, 0.3); }
 .pill.off { color: var(--dim); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
 .pill.sold { color: #ffb3bc; background: rgba(255, 91, 110, 0.08); border: 1px solid rgba(255, 91, 110, 0.3); }
+.pill.kind-internal { color: #d9c4ff; background: rgba(168, 121, 255, 0.1); border: 1px solid rgba(168, 121, 255, 0.35); }
+.pill.kind-external { color: #a8e7ff; background: rgba(77, 243, 255, 0.08); border: 1px solid rgba(77, 243, 255, 0.3); }
+.pill.kind-spoofer { color: #ffe3a3; background: rgba(255, 209, 102, 0.08); border: 1px solid rgba(255, 209, 102, 0.3); }
+.pill.kind-mobile { color: #b9ffd9; background: rgba(53, 224, 161, 0.08); border: 1px solid rgba(53, 224, 161, 0.3); }
+.pill.kind-other { color: var(--muted); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
 
 .icon-btn {
   width: 32px;
@@ -533,7 +538,7 @@
 }
 
 .key-stat-grid { margin-top: 16px; }
-.key-table { min-width: 880px; }
+.key-table { min-width: 1040px; }
 .key-table th, .key-table td { padding-left: 10px; padding-right: 10px; }
 .key-table th:nth-child(2), .key-table td:nth-child(2),
 .key-table th:nth-child(3), .key-table td:nth-child(3) { white-space: nowrap; }

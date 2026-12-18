@@ -216,6 +216,8 @@ function serializeKey(doc, now = Date.now()) {
     productId: doc.productId ? String(doc.productId) : null,
     productSlug: doc.productSlug || '',
     productName: doc.productName || '',
+    game: doc.game || '',
+    kind: doc.kind || '',
     alias: doc.alias || '',
     note: doc.note || '',
     durationDays: doc.durationDays,

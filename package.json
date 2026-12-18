@@ -8,6 +8,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "set-password": "node scripts/set-password.js",
+    "seed:catalog": "node scripts/seed-catalog.js",
     "db": "powershell -ExecutionPolicy Bypass -File scripts/start-db.ps1",
     "db:stop": "powershell -ExecutionPolicy Bypass -File scripts/stop-db.ps1"
   },

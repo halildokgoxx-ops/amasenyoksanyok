@@ -26,7 +26,8 @@ const {
   validateSettings,
   publicProduct,
   adminProduct,
-  publicSettings
+  publicSettings,
+  PRODUCT_KINDS
 } = require('./store');
 const {
   verifyPassword,
@@ -102,7 +103,7 @@ function buildRouter(db) {
   const keyLogs = () => db.collection(KEY_LOGS);
   const licenseApi = createLicenseApi(db);
 
-  // Hile istemcisi lisans uclari: only /api/auth, /api/verify, /api/health.
+  // Hile istemcisi lisans uclari: /api/auth, /api/verify, /api/health.
   // Admin ucu yoktur; anahtar yonetimi paneldedir (/yoksunuz).
   router.post('/auth', asyncHandler(licenseApi.auth));
   router.post('/verify', asyncHandler(licenseApi.verify));
@@ -152,6 +153,9 @@ function buildRouter(db) {
         $or: [{ key: pattern }, { alias: pattern }, { note: pattern }, { hwid: pattern }]
       });
     }
+    const kind =
+      typeof query.kind === 'string' && PRODUCT_KINDS.includes(query.kind) ? query.kind : '';
+    if (kind) base.push({ kind });
     const status =
       typeof query.status === 'string' && ['unused', 'active', 'expired', 'cancelled'].includes(query.status)
         ? query.status
@@ -743,6 +747,8 @@ function buildRouter(db) {
         productId: product._id,
         productSlug: product.slug,
         productName: product.name,
+        game: product.category,
+        kind: product.kind || 'external',
         durationDays: value.durationDays,
         hwidLocked: value.hwidLocked,
         alias: value.alias,

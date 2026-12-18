@@ -21,6 +21,7 @@
     keyCounts: { total: 0, unused: 0, active: 0, expired: 0, cancelled: 0 },
     keyQuery: '',
     keyProduct: '',
+    keyKind: '',
     keyStatus: '',
     revealedKeys: new Set(),
     editingKeyId: null,
@@ -61,6 +62,7 @@
     keyCount: $('#keyCount'),
     keySearch: $('#keySearch'),
     keyProductFilter: $('#keyProductFilter'),
+    keyKindFilter: $('#keyKindFilter'),
     keyStatusFilter: $('#keyStatusFilter'),
     keysExport: $('#keysExport'),
     keyModal: $('#keyModal'),
@@ -331,6 +333,19 @@
     return `${secs}sn`;
   }
 
+  const KIND_LABELS = {
+    internal: 'Internal',
+    external: 'External',
+    spoofer: 'Spoofer',
+    mobile: 'Mobile',
+    other: 'Diğer'
+  };
+
+  function kindPill(kind) {
+    const value = KIND_LABELS[kind] ? kind : 'external';
+    return `<span class="pill kind-${value}">${KIND_LABELS[value]}</span>`;
+  }
+
   function keyStatusPill(status) {
     if (status === 'active') return '<span class="pill live">Aktif</span>';
     if (status === 'unused') return '<span class="pill off">Kullanılmamış</span>';
@@ -380,6 +395,7 @@
           </div>
         </td>
         <td>${escapeHtml(key.productName || '—')}</td>
+        <td>${kindPill(key.kind)}</td>
         <td>${escapeHtml(key.durationLabel)}</td>
         <td>${timerCell}</td>
         <td>${keyStatusPill(key.status)}</td>
@@ -405,9 +421,10 @@
     const query = state.keyQuery.trim().toLowerCase();
     const filtered = state.keys.filter((key) => {
       if (state.keyProduct && key.productId !== state.keyProduct) return false;
+      if (state.keyKind && key.kind !== state.keyKind) return false;
       if (state.keyStatus && key.status !== state.keyStatus) return false;
       if (!query) return true;
-      const haystack = `${key.key} ${key.alias} ${key.note} ${key.hwid} ${key.productName}`.toLowerCase();
+      const haystack = `${key.key} ${key.alias} ${key.note} ${key.hwid} ${key.productName} ${key.game} ${KIND_LABELS[key.kind] || ''}`.toLowerCase();
       return haystack.includes(query);
     });
 
@@ -485,6 +502,7 @@
     if (!els.keysExport) return;
     const params = new URLSearchParams();
     if (state.keyProduct) params.set('productId', state.keyProduct);
+    if (state.keyKind) params.set('kind', state.keyKind);
     if (state.keyStatus) params.set('status', state.keyStatus);
     if (state.keyQuery.trim()) params.set('q', state.keyQuery.trim());
     const suffix = params.toString();
@@ -494,10 +512,24 @@
   function fillKeyProductFilter() {
     if (!els.keyProductFilter) return;
     const current = els.keyProductFilter.value;
+    const groups = new Map();
+    for (const product of state.products) {
+      if (!groups.has(product.category)) groups.set(product.category, []);
+      groups.get(product.category).push(product);
+    }
     els.keyProductFilter.innerHTML =
       '<option value="">Tüm ürünler</option>' +
-      state.products
-        .map((product) => `<option value="${product.id}">${escapeHtml(product.name)}</option>`)
+      [...groups.entries()]
+        .sort((left, right) => left[0].localeCompare(right[0], 'tr'))
+        .map(
+          ([category, items]) =>
+            `<optgroup label="${escapeHtml(category)}">${items
+              .map(
+                (product) =>
+                  `<option value="${product.id}">${escapeHtml(product.name)} · ${KIND_LABELS[product.kind] || 'External'}</option>`
+              )
+              .join('')}</optgroup>`
+        )
         .join('');
     els.keyProductFilter.value = state.keyProduct || current || '';
   }
@@ -548,6 +580,7 @@
               </div>
             </td>
             <td>${escapeHtml(product.category)}</td>
+            <td>${kindPill(product.kind)}</td>
             <td>${formatPrice(fromPrice)}${packageNote}</td>
             <td>${statusPill(product)}</td>
             <td>
@@ -634,6 +667,7 @@
     $('#productId').value = '';
     $('#pName').value = '';
     $('#pCategory').value = '';
+    $('#pKind').value = 'external';
     $('#pBadge').value = '';
     $('#pPrice').value = '';
     $('#pOldPrice').value = '';
@@ -662,6 +696,7 @@
       $('#productId').value = product.id;
       $('#pName').value = product.name;
       $('#pCategory').value = product.category;
+      $('#pKind').value = product.kind || 'external';
       $('#pBadge').value = product.badge || '';
       $('#pPrice').value = product.price;
       $('#pOldPrice').value = product.oldPrice ?? '';
@@ -692,8 +727,22 @@
     state.editingKeyId = key ? key.id : null;
     clearFormErrors(els.keyErrors);
 
-    $('#kProduct').innerHTML = state.products
-      .map((product) => `<option value="${product.id}">${escapeHtml(product.name)}</option>`)
+    const productGroups = new Map();
+    for (const product of state.products) {
+      if (!productGroups.has(product.category)) productGroups.set(product.category, []);
+      productGroups.get(product.category).push(product);
+    }
+    $('#kProduct').innerHTML = [...productGroups.entries()]
+      .sort((left, right) => left[0].localeCompare(right[0], 'tr'))
+      .map(
+        ([category, items]) =>
+          `<optgroup label="${escapeHtml(category)}">${items
+            .map(
+              (product) =>
+                `<option value="${product.id}">${escapeHtml(product.name)} · ${KIND_LABELS[product.kind] || 'External'}</option>`
+            )
+            .join('')}</optgroup>`
+      )
       .join('');
     $('#kProduct').value = key ? key.productId : state.keyProduct || state.products[0].id;
     $('#kProduct').disabled = Boolean(key);
@@ -887,6 +936,7 @@
     return {
       name: $('#pName').value.trim(),
       category: $('#pCategory').value.trim(),
+      kind: $('#pKind').value,
       badge: $('#pBadge').value.trim(),
       price: $('#pPrice').value,
       oldPrice: $('#pOldPrice').value === '' ? null : $('#pOldPrice').value,
@@ -1053,6 +1103,11 @@
 
   els.keyProductFilter.addEventListener('change', () => {
     state.keyProduct = els.keyProductFilter.value;
+    renderKeys();
+  });
+
+  els.keyKindFilter.addEventListener('change', () => {
+    state.keyKind = els.keyKindFilter.value;
     renderKeys();
   });
 

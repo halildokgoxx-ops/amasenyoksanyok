@@ -69,6 +69,8 @@ const PACKAGE_TYPES = [
   { key: 'lifetime', label: 'Sınırsız', days: 0 }
 ];
 
+const PRODUCT_KINDS = ['internal', 'external', 'spoofer', 'mobile', 'other'];
+
 function validatePackages(input) {
   const errors = [];
   if (input === undefined || input === null) return { errors, value: [] };
@@ -137,6 +139,15 @@ function validateProduct(body) {
   const category = text(body.category, 1, 40);
   if (!category) errors.push('Kategori 1-40 karakter arasında olmalı.');
 
+  let kind = 'external';
+  if (body.kind !== undefined && body.kind !== null && body.kind !== '') {
+    if (typeof body.kind !== 'string' || !PRODUCT_KINDS.includes(body.kind)) {
+      errors.push('Tür internal, external, spoofer, mobile veya other olmalı.');
+    } else {
+      kind = body.kind;
+    }
+  }
+
   const description = text(body.description, 5, 2000);
   if (!description) errors.push('Açıklama 5-2000 karakter arasında olmalı.');
 
@@ -184,6 +195,7 @@ function validateProduct(body) {
     value: {
       name,
       category,
+      kind,
       description,
       price,
       oldPrice,
@@ -249,6 +261,7 @@ function publicProduct(doc) {
     name: doc.name,
     slug: doc.slug,
     category: doc.category,
+    kind: doc.kind || 'external',
     price: doc.price,
     oldPrice: doc.oldPrice ?? null,
     packages: (Array.isArray(doc.packages) ? doc.packages : [])
@@ -283,6 +296,8 @@ function publicSettings(doc) {
 }
 
 module.exports = {
+  PACKAGE_TYPES,
+  PRODUCT_KINDS,
   slugify,
   validateProduct,
   validateSettings,

@@ -213,3 +213,14 @@ Program tarafında kontrol:
 - CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` başlıkları açıktır; `COOKIE_SECURE=true` iken HSTS eklenir.
 
 Üretimde: HTTPS arkasında `COOKIE_SECURE=true`, güçlü `SESSION_SECRET`, gerçek şifre hash'i ve yerel Mongo yerine kimlik doğrulamalı bir kümeyle çalıştır.
+
+## Oyun kataloğu ve modern vitrin
+
+- Veritabanında **35 ürün / 13 oyun kategorisi** bulunur: Valorant, CS2, Roblox, Fortnite, Apex Legends, Rust, FiveM, PUBG, Escape from Tarkov, Rainbow Six Siege, PUBG Mobile, Rob Run, HWID.
+- Her PC oyunu için `internal`, `external`, `spoofer`; mobil oyunlarda hile ve spoofer varyantları vardır.
+- Ürünlerde `kind` alanı (`internal | external | spoofer | mobile | other`) tutulur; anahtarlar oluşturulurken `game` ve `kind` bilgisini snapshot olarak taşır.
+- Admin panelinde ürün formunda **Oyun / Kategori** ve **Tür** alanları; Keyler sekmesinde tür filtresi ve tür kolonu vardır.
+- Katalog kurulumu: `npm run seed:catalog` (mevcut ürünleri ve keyleri silmeden upsert eder).
+- Vitrin tasarımı `public/css/neon.css` katmanıyla modernize edilir; statik dosyalar `?v=20261215d` sürüm etiketiyle servis edilir.
+- Hile istemcisi lisans uçları: `POST /api/auth`, `POST /api/verify`, `GET /api/health` (lisans sistemi ayrıca `src/license.js` ve `araz-auth/` içinde).
+

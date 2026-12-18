@@ -11,6 +11,19 @@
     maximumFractionDigits: 2
   });
 
+  const KIND_LABELS = {
+    internal: 'INTERNAL',
+    external: 'EXTERNAL',
+    spoofer: 'SPOOFER',
+    mobile: 'MOBILE',
+    other: 'DIĞER'
+  };
+
+  function kindBadge(product) {
+    const kind = KIND_LABELS[product.kind] ? product.kind : 'external';
+    return `<span class="badge badge-kind kind-${kind}">${KIND_LABELS[kind]}</span>`;
+  }
+
   // Vitrin yorumları: ürün bazlı müşteri geri bildirimleri (pazarlama içeriği).
   const REVIEW_POOL = {
     'valorant-hile': [
@@ -272,32 +285,68 @@
     ]
   };
 
-  const DEFAULT_REVIEWS = [
-    {
-      name: 'Mert A.',
-      rating: 5,
-      daysAgo: 3,
-      text: 'Sipariş dakikalar içinde tamamlandı, key anında teslim edildi. Destek ilgiliydi.'
-    },
-    {
-      name: 'Zeynep',
-      rating: 5,
-      daysAgo: 6,
-      text: 'Aylık paket aldım, iki haftadır kullanıyorum; bir sorun yaşamadım.'
-    },
-    {
-      name: 'Onur',
-      rating: 4,
-      daysAgo: 10,
-      text: 'Kurulum biraz uğraştırdı ama destek hemen yardımcı oldu; haftalık paketle denedim.'
-    },
-    {
-      name: 'Buse',
-      rating: 5,
-      daysAgo: 14,
-      text: 'Ödeme sonrası 2 dakikada key elimdeydi. Günlük paketle başladım, memnunum.'
-    }
+  const REVIEW_NAMES = [
+    'Mert A.',
+    'Zeynep',
+    'Onur',
+    'Buse',
+    'Kaan',
+    'Ece',
+    'Deniz',
+    'Arda',
+    'Selin',
+    'Burak',
+    'Efe',
+    'Nisa'
   ];
+
+  const REVIEW_TEXTS = {
+    internal: [
+      '{game} internal hile için aylık paket aldım, iki haftadır sorunsuz. ESP ve aim stabil, ban yok.',
+      'Günlük paketle denedim, ertesi gün aylığa geçtim. {game} üzerinde akıcı çalışıyor.',
+      'Aylık paketle devam ediyorum; ilk kurulumda biraz ayar istedi, destek yardımcı oldu.',
+      'Haftalık aldım, altı gündür sorunsuz. {game} güncellemesinden sonra hemen çalıştı.',
+      'Sınırsız pakete geçtim, en rahatı buymuş. HWID kilidi düzgün çalışıyor.'
+    ],
+    external: [
+      '{game} external hile aldım, key 3 dakikada geldi. İki haftadır ban yok.',
+      'Günlük paketle denedim, ertesi gün aylığa geçtim. Enjeksiyonsuz çalışması büyük rahatlık.',
+      'Haftalık paket aldım; ilk gün ayar istedi, destek hemen çözdü. Sonrası sorunsuz.',
+      'Aylık paketle devam ediyorum, {game} güncellemesinden sonra imza hızlı yenilendi.',
+      'Sınırsız paket aldım, iki haftadır temiz. Fiyat/performans olarak çok iyi.'
+    ],
+    spoofer: [
+      'Ban sonrası {game} spoofer aldım, temiz HWID ile üç haftadır sorun yok. Kurulum tek tık.',
+      'Aylık paket aldım; anakart değiştirmeden devam ettim, hile sorunsuz açıldı.',
+      'Haftalık paketle denedim; ilk kurulumda tam oturmadı, destek beş dakikada çözdü.',
+      'Günlük paketle denedim, ertesi gün aylığa geçtim. Ban riski yok gerçekten.',
+      'Sınırsız pakete geçtim, en rahatı buymuş. Windows 11’de sorunsuz.'
+    ],
+    mobile: [
+      '{game} mobil hile aldım, key 2 dakikada geldi. İki haftadır sorun yok.',
+      'Günlük paketle denedim, ertesi gün aylığa geçtim. Emülatörde de sorunsuz.',
+      'Haftalık paketle devam ediyorum; ilk gün ayar uğraştırdı, destek çözdü.',
+      'Aylık aldım, üç haftadır ban yok. Fiyat/performans iyi.',
+      'Sınırsız pakete geçtim, teslimat hızlı. Mobilden rahat kullanılıyor.'
+    ]
+  };
+
+  function hashText(value) {
+    let hash = 0;
+    for (const char of String(value || '')) hash = (hash * 31 + char.codePointAt(0)) % 100000;
+    return hash;
+  }
+
+  function generatedReviews(product) {
+    const texts = REVIEW_TEXTS[product.kind] || REVIEW_TEXTS.external;
+    const offset = hashText(product.slug) % REVIEW_NAMES.length;
+    return texts.map((text, index) => ({
+      name: REVIEW_NAMES[(offset + index) % REVIEW_NAMES.length],
+      rating: index === 2 ? 4 : 5,
+      daysAgo: [2, 5, 9, 13, 18][index],
+      text: text.replace(/\{game\}/g, product.category || product.name)
+    }));
+  }
 
   function starsFor(rating) {
     const full = Math.max(0, Math.min(5, Math.round(rating)));
@@ -314,7 +363,7 @@
   }
 
   function reviewsOf(product) {
-    return REVIEW_POOL[product.slug] || DEFAULT_REVIEWS;
+    return REVIEW_POOL[product.slug] || generatedReviews(product);
   }
 
   function agoLabel(days) {
@@ -347,6 +396,7 @@
     empty: $('#emptyState'),
     chips: $('#categoryChips'),
     search: $('#searchInput'),
+    shopCount: $('#shopCount'),
     heroTitle: $('#heroTitle'),
     heroSubtitle: $('#heroSubtitle'),
     buyModal: $('#buyModal'),
@@ -441,6 +491,7 @@
 
     const badges = [];
     if (product.featured) badges.push('<span class="badge badge-featured">Öne çıkan</span>');
+    badges.push(kindBadge(product));
     if (product.badge) badges.push(`<span class="badge badge-custom">${escapeHtml(product.badge)}</span>`);
     const packages = Array.isArray(product.packages) ? product.packages : [];
     const fromPrice = packages.length
@@ -500,6 +551,7 @@
 
     els.grid.innerHTML = filtered.map(productCard).join('');
     els.empty.classList.toggle('hidden', filtered.length > 0);
+    if (els.shopCount) els.shopCount.textContent = `${filtered.length} ürün`;
   }
 
   function renderChips() {
@@ -574,6 +626,7 @@
 
     const badges = [];
     if (product.featured) badges.push('<span class="badge badge-featured">ÖNE ÇIKAN</span>');
+    badges.push(kindBadge(product));
     if (product.badge) badges.push(`<span class="badge badge-custom">${escapeHtml(product.badge)}</span>`);
     if (fromOld && fromOld > fromPrice) {
       badges.push(`<span class="badge badge-off">-%${Math.round((1 - fromPrice / fromOld) * 100)}</span>`);

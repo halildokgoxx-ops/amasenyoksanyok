@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#05070c">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/css/base.css?v=20261215">
-  <link rel="stylesheet" href="/css/admin.css?v=20261215">
+  <link rel="stylesheet" href="/css/base.css?v=20261215d">
+  <link rel="stylesheet" href="/css/admin.css?v=20261215d">
 </head>
 <body class="admin-body">
   <div class="bg-layers" aria-hidden="true">
@@ -177,7 +177,8 @@
             <thead>
               <tr>
                 <th>Ürün</th>
-                <th>Kategori</th>
+                <th>Oyun</th>
+                <th>Tür</th>
                 <th>Fiyat</th>
                 <th>Durum</th>
                 <th>Key</th>
@@ -203,6 +204,14 @@
             <select class="input select admin-select" id="keyProductFilter" aria-label="Ürün filtresi">
               <option value="">Tüm ürünler</option>
             </select>
+            <select class="input select admin-select" id="keyKindFilter" aria-label="Tür filtresi">
+              <option value="">Tüm türler</option>
+              <option value="internal">Internal</option>
+              <option value="external">External</option>
+              <option value="spoofer">Spoofer</option>
+              <option value="mobile">Mobile</option>
+              <option value="other">Diğer</option>
+            </select>
             <select class="input select admin-select" id="keyStatusFilter" aria-label="Durum filtresi">
               <option value="">Tüm durumlar</option>
               <option value="unused">Kullanılmamış</option>
@@ -226,6 +235,7 @@
               <tr>
                 <th>Key</th>
                 <th>Ürün</th>
+                <th>Tür</th>
                 <th>Süre</th>
                 <th>Kalan</th>
                 <th>Durum</th>
@@ -303,9 +313,19 @@
                 <input class="input" id="pName" maxlength="80" required placeholder="Örn. Roblox 1000 Robux">
               </div>
               <div class="field">
-                <label for="pCategory">Kategori</label>
-                <input class="input" id="pCategory" list="categoryOptions" maxlength="40" required placeholder="Roblox">
+                <label for="pCategory">Oyun / Kategori</label>
+                <input class="input" id="pCategory" list="categoryOptions" maxlength="40" required placeholder="Valorant">
                 <datalist id="categoryOptions"></datalist>
+              </div>
+              <div class="field">
+                <label for="pKind">Tür</label>
+                <select class="input select" id="pKind">
+                  <option value="internal">Internal</option>
+                  <option value="external" selected>External</option>
+                  <option value="spoofer">Spoofer</option>
+                  <option value="mobile">Mobile</option>
+                  <option value="other">Diğer</option>
+                </select>
               </div>
               <div class="field">
                 <label for="pBadge">Etiket <span class="optional">(opsiyonel)</span></label>
@@ -455,7 +475,7 @@
     </div>
   </div>
 
-  <script src="/js/admin.js?v=20261215"></script>
+  <script src="/js/admin.js?v=20261215d"></script>
 </body>
 </html>
 
